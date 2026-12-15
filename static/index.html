@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skylight</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+
+<form id="login" class="login" hidden>
+  <h1>Skylight</h1>
+  <p class="sub">Sign in to your desktop</p>
+  <label>User <input id="login-user" name="user" autocomplete="username" required></label>
+  <label>Password <input id="login-pass" name="password" type="password" autocomplete="current-password" required></label>
+  <button type="submit">Sign in</button>
+  <p id="login-error" class="error" hidden></p>
+</form>
+
+<div id="app" hidden>
+  <div id="bar" class="bar">
+    <span class="brand">Skylight</span>
+    <span id="who" class="who"></span>
+    <label>Mode
+      <select id="mode">
+        <option value="hybrid">Hybrid</option>
+        <option value="tiles">Tiles</option>
+        <option value="video">H.264</option>
+      </select>
+    </label>
+    <label>Quality
+      <select id="quality">
+        <option value="0">Auto</option>
+        <option value="90">90</option>
+        <option value="70">70</option>
+        <option value="50">50</option>
+        <option value="30">30</option>
+      </select>
+    </label>
+    <label class="check"><input id="fit" type="checkbox" checked> Fit to window</label>
+    <button id="btn-audio" type="button">Audio off</button>
+    <button id="btn-clip" type="button">Clipboard</button>
+    <button id="btn-files" type="button">Files</button>
+    <button id="btn-stats" type="button">Stats</button>
+    <button id="btn-full" type="button">Fullscreen</button>
+    <a id="admin-link" href="/admin" hidden>Admin</a>
+    <button id="btn-logout" type="button">Sign out</button>
+  </div>
+
+  <div id="screen" class="screen">
+    <canvas id="canvas" tabindex="0"></canvas>
+    <div id="status" class="status">Connecting...</div>
+    <pre id="stats" class="stats" hidden></pre>
+    <div id="toast" class="toast" hidden></div>
+  </div>
+
+  <div id="panel-clip" class="panel" hidden>
+    <h2>Clipboard</h2>
+    <p class="sub">Copying inside the desktop updates this box. Paste here and press Send to put text on the desktop clipboard (Ctrl+V in the desktop also sends your local clipboard).</p>
+    <textarea id="clip-text" rows="8"></textarea>
+    <div class="row"><button id="clip-send" type="button">Send to desktop</button><button class="close" type="button">Close</button></div>
+  </div>
+
+  <div id="panel-files" class="panel" hidden>
+    <h2>Files</h2>
+    <p class="sub">Your home directory on the desktop. Uploads go to ~/Uploads. You can also drop files onto the desktop.</p>
+    <input id="upload" type="file" multiple>
+    <p id="upload-status" class="sub"></p>
+    <table id="files"><thead><tr><th>Name</th><th>Size</th><th>Modified</th></tr></thead><tbody></tbody></table>
+    <div class="row"><button id="files-refresh" type="button">Refresh</button><button class="close" type="button">Close</button></div>
+  </div>
+</div>
+
+</body>
+</html>
